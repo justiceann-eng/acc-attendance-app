@@ -94,7 +94,7 @@ def opponent_factor(df: pd.DataFrame, opponent: str):
     ratios = []
     for row in df[df["Opponent"] == opponent].itertuples():
         #print(row.Points)
-        ratios.append(row["Attendance"] / season_avg[row["Season"]])
+        ratios.append(row.Attendance / season_avg[row.Season])
     if not ratios:
         return 1.0, 0
     return sum(ratios) / len(ratios), len(ratios)
